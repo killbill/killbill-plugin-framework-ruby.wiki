@@ -10,7 +10,7 @@ If you want to bundle gems not published to Rubygems:
 
     rvm use jruby
     gem build *.gemspec
-    mkdir -p /var/tmp/local_gem_repo/my_gems
-    cp *.gem /var/tmp/local_gem_repo/my_gems/
+    mkdir -p /var/tmp/local_gem_repo/gems
+    cp *.gem /var/tmp/local_gem_repo/gems/
     cd /var/tmp/local_gem_repo && gem generate_index
-    echo 'source "file:///var/tmp/local_gem_repo"' >> Gemfile
+    cd - && echo 'source "file:///var/tmp/local_gem_repo"' >> Gemfile
