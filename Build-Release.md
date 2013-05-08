@@ -1,9 +1,9 @@
 # Build
 `
-rvm use ruby-1.9.3-p194  
-bundle install  
-rvm use jruby-1.7.3   
-bundle install  
+rvm use ruby-1.9.3-p194   
+bundle install    
+rvm use jruby-1.7.3     
+bundle install    
 jbundle install  `
 
 
