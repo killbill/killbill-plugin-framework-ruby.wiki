@@ -1,6 +1,6 @@
 # Build and Release for killbill-plugin-framework-ruby
 
-Instructions to build/package/release  killbill-plugin-framework-ruby:
+Instructions to build/package/release  killbill-plugin-framework-ruby
 
 ## Build
 `> rvm use jruby-1.7.3` # switch for correct jruby version  
