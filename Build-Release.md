@@ -11,12 +11,19 @@ Instructions to build/package/release  killbill-plugin-framework-ruby:
 `> rm pkg/*; rake build` # build new gem  
 
 ## Release
-First bump version in `Version` file:    
-`> rake release` # release new [killbill gem](https://rubygems.org/gems/killbill)
+1. Make sure all tests pass `> rake spec`  
+2. Bump version in `Version` file   
+3. `> rake release` # release new [killbill gem](https://rubygems.org/gems/killbill)
 
-# Tweak to Gemfile to use existing code instead of gem
+# Development Instruction for Ruby plugin
 
-For instance to refer to killbill-plugin-framework-ruby from a given payment plugin: Open the gemspec
-`
-+gem 'killbill', :path => '../killbill-plugin-framework-ruby'
-`
+When developing a new PAYMENT or NOTIFICATION plugin, there are usually two parts:
+1. Self contained development/test for that plugin, where one write the code and a set of spec tests
+2. Integration with the java world. 
+
+This section describes some steps to take for the both of those steps: 
+
+## Link to current killbill-plugin-framework-ruby repo
+
+If the development of the ruby plugin requires updating the killbill-plugin-framework-ruby, one can add a link to current repo from the Gemfile. For instance in the `Gemfile` and assuming both repo are on the same level:
+`gem 'killbill', :path => '../killbill-plugin-framework-ruby'`
