@@ -15,6 +15,11 @@ Instructions to build/package/release  killbill-plugin-framework-ruby:
 2. Bump version in `Version` file   
 3. `> rake release` # release new [killbill gem](https://rubygems.org/gems/killbill)
 
+## Installing a local version of that gem
+`> gem uninstall killbill` # uninstall current version(s)  
+`> gem install --local pkg/killbill-<version>.gem` # install from local package
+
+
 # Development Instruction for Ruby plugin
 
 When developing a new PAYMENT or NOTIFICATION plugin, there are usually two parts:
@@ -39,4 +44,8 @@ When debugging one can use irb and in oder to see the java classes, the CLASSPAT
 `> export CLASSPATH=<killbill-api.jar>:<killbill-util:tests.jar>`
 `> irb`
 
-##
+## Package of the plugin
+
+1. Make sure the link to the killbill-plugin-framework-ruby in the Gemfile is removed otherwise the `killbill` gem will not be part of the package
+2. Make sure the latest `killbill` gem has been installed. 
+3. Build gem and package `rake killbill:clean; rake build; rake killbill:package` 
