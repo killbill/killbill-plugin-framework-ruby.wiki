@@ -1,5 +1,14 @@
 Note: these require the `killbill` gem version 3.2.1 or higher.
 
+## Retrieve account information
+
+```
+if lookup_key =~ /[A-Fa-f0-9]{8}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{12}/
+  kb_account = @kb_apis.account_user_api.get_account_by_id(lookup_key, @kb_apis.create_context(kb_tenant_id))
+else
+  kb_account = @kb_apis.account_user_api.get_account_by_key(lookup_key, @kb_apis.create_context(kb_tenant_id))
+end
+```
 ## Retrieve subscription information
 
 ```
