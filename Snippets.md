@@ -69,3 +69,18 @@ end
 Notes:
 
 * For `TAG` events, the account id can be found in `event.account_id` and the tenant in `event.tenant_id`
+
+## Retrieve payment and payment method information
+
+```
+kb_context        = @kb_apis.create_context(kb_tenant_id)
+kb_payment        = @kb_apis.payment_api.get_payment(kb_payment_id, true, [], kb_context)
+kb_payment_method = @kb_apis.payment_api.get_payment_method_by_id(kb_payment.payment_method_id, false, true, [], kb_context)
+
+kb_transaction = kb_payment.transactions.last
+@logger.info "Payment date=#{kb_transaction.effective_date}, amount=#{kb_transaction.amount}, currency=#{kb_transaction.currency}, payment_detail=#{kb_transaction.payment_info_plugin}, payment_method_detail=#{kb_payment_method.plugin_detail.properties}"
+```
+
+Notes:
+
+* For `PAYMENT` events, the payment id can be found in `event.object_id` and the tenant in `event.tenant_id`
