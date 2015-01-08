@@ -60,7 +60,7 @@ For a `SUBSCRIPTION_CREATION` event, assuming the trial is the first phase of th
 
 ```
 kb_phase = kb_subscription.last_active_phase
-trial_start_date = Date.parse(kb_subscription.billing_start_date)
+trial_start_date = Date.parse(kb_subscription.effective_start_date)
 ```
 
 Notes:
