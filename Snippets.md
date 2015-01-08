@@ -1,3 +1,5 @@
+Note: these require the `killbill` gem version 3.2.1 or higher.
+
 ## Retrieve subscription information
 
 ```
