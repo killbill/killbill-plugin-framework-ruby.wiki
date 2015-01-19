@@ -1,6 +1,6 @@
 # Build and Release for killbill-plugin-framework-ruby
 
-Instructions to build/package/release  killbill-plugin-framework-ruby
+Instructions to build/package/release killbill-plugin-framework-ruby
 
 ## Build
 `> rvm use jruby-1.7.3` # switch for correct jruby version  
@@ -22,20 +22,20 @@ Instructions to build/package/release  killbill-plugin-framework-ruby
 
 # Development Instruction for Ruby plugin
 
-When developing a new PAYMENT or NOTIFICATION plugin, there are usually two parts:
+When developing a new plugin, there are usually two parts:
+
 1. Self contained development/test for that plugin, where one write the code and a set of spec tests
 2. Integration with the java world. 
 
 ## Ruby Versions
 
-The ruby plugin should only require a ruby version and not a jruby version when testing that plugin in standalone-- for e.g when running the spec tests. However when integrating with java world and also during the release, one should switch to a jruby version-- similar to the ne used above.
+The ruby plugin should only require a ruby version and not a JRuby version when testing that plugin in standalone -- for example when running the spec tests. However when integrating with the java world and also during the release, one should switch to a JRuby version -- similar to the one used above.
 
 ## Link to current killbill-plugin-framework-ruby repo
 
-If the development of the ruby plugin requires updating the killbill-plugin-framework-ruby, one can add a link to current repo from the Gemfile. For instance in the `Gemfile` and assuming both repo are on the same level:
-`gem 'killbill', :path => '../killbill-plugin-framework-ruby'`
+If the development of the ruby plugin requires updating the killbill-plugin-framework-ruby, one can add a link to current repo from the Gemfile. For instance in the `Gemfile` and assuming both repo are on the same level: `gem 'killbill', :path => '../killbill-plugin-framework-ruby'`
 
-That step allows to iterate thriugh both the ruby plugin and killbill-plugin-framework-ruby  without having to reinstall the killbill-plugin-framework-ruby  gem each time we make modifications.
+That step allows to iterate through both the ruby plugin and killbill-plugin-framework-ruby without having to reinstall the killbill-plugin-framework-ruby gem each time we make modifications.
 
 ## Debugging using irb
 
