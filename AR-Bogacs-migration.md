@@ -11,3 +11,50 @@ Working branch: https://github.com/killbill/killbill-plugin-framework-ruby/tree/
 
 * Bump major version to v4.0.0
 * Set properties to default to Bogacs (see https://github.com/kares/killbill-plugin-framework-ruby/commit/c23f7958c12b2c4f9be71a24bc57482efe9205a1). Moving forward, the shouldn't have to specify pool configuration options. We should make sure to add a note in the release notes (https://github.com/killbill/killbill/wiki/Kill-Bill-version-migration-path).
+
+## Known issues
+
+Tests are failing under JRuby-9k:
+
+```
+Failures:
+
+  1) Killbill::Plugin::ActiveMerchant::PaymentPlugin should implement payment plugin API calls
+     Failure/Error: authorization = @plugin.authorize_payment(@kb_account_id, @kb_payment_id, authorization_id, @kb_payment_method_id, @amount_in_cents, @currency, @properties, @call_context)
+     NameError:
+       no constructorfor arguments (org.jruby.RubyFixnum,org.jruby.RubyFixnum,org.jruby.RubyFixnum,org.jruby.RubyFixnum,org.jruby.RubyFixnum,org.jruby.RubyFixnum,org.jruby.RubyFixnum,org.joda.time.chrono.GJChronology) on Java::OrgJodaTime::DateTime
+         available overloads:
+           (int,int,int,int,int,int,int,org.joda.time.Chronology)
+           (int,int,int,int,int,int,int,org.joda.time.DateTimeZone)
+     # ./lib/killbill/killbill_api.rb:37:in `create_context'
+     # ./lib/killbill/helpers/active_merchant/payment_plugin.rb:418:in `get_kb_transaction'
+     # ./lib/killbill/helpers/active_merchant/payment_plugin.rb:356:in `dispatch_to_gateways'
+     # ./lib/killbill/helpers/active_merchant/payment_plugin.rb:48:in `authorize_payment'
+     # ./spec/killbill/helpers/payment_plugin_spec.rb:74:in `(root)'
+
+  2) Killbill::Plugin::ActiveMerchant::PaymentPlugin should support different payment_processor_account_ids
+     Failure/Error: authorization = @plugin.authorize_payment(@kb_account_id, @kb_payment_id, authorization_id, @kb_payment_method_id, @amount_in_cents, @currency, @properties_with_ppai, @call_context)
+     NameError:
+       no constructorfor arguments (org.jruby.RubyFixnum,org.jruby.RubyFixnum,org.jruby.RubyFixnum,org.jruby.RubyFixnum,org.jruby.RubyFixnum,org.jruby.RubyFixnum,org.jruby.RubyFixnum,org.joda.time.chrono.GJChronology) on Java::OrgJodaTime::DateTime
+         available overloads:
+           (int,int,int,int,int,int,int,org.joda.time.Chronology)
+           (int,int,int,int,int,int,int,org.joda.time.DateTimeZone)
+     # ./lib/killbill/killbill_api.rb:37:in `create_context'
+     # ./lib/killbill/helpers/active_merchant/payment_plugin.rb:418:in `get_kb_transaction'
+     # ./lib/killbill/helpers/active_merchant/payment_plugin.rb:356:in `dispatch_to_gateways'
+     # ./lib/killbill/helpers/active_merchant/payment_plugin.rb:48:in `authorize_payment'
+     # ./spec/killbill/helpers/payment_plugin_spec.rb:115:in `(root)'
+
+  3) Killbill::Plugin should test create/get_account_by_id
+     Failure/Error: @context = @kb_apis.create_context
+     NameError:
+       no constructorfor arguments (org.jruby.RubyFixnum,org.jruby.RubyFixnum,org.jruby.RubyFixnum,org.jruby.RubyFixnum,org.jruby.RubyFixnum,org.jruby.RubyFixnum,org.jruby.RubyFixnum,org.joda.time.chrono.GJChronology) on Java::OrgJodaTime::DateTime
+         available overloads:
+           (int,int,int,int,int,int,int,org.joda.time.Chronology)
+           (int,int,int,int,int,int,int,org.joda.time.DateTimeZone)
+     # ./lib/killbill/killbill_api.rb:37:in `create_context'
+     # ./spec/killbill/killbillapi_spec.rb:26:in `(root)'
+
+Finished in 4.12 seconds
+74 examples, 3 failures
+```
