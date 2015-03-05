@@ -1,3 +1,7 @@
+## Questions
+
+* `activerecord-bogacs` depends on `atomic` (see https://github.com/kares/activerecord-bogacs/blob/master/activerecord-bogacs.gemspec#L21) which has been deprecated and merged into https://github.com/ruby-concurrency/concurrent-ruby. Can we change the dependency?
+
 ## TODO
 
 * Bump major version to v4.0.0
