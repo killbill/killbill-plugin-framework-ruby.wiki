@@ -10,6 +10,7 @@ Working branches:
  * Bug has been fixed in 1.7.20 (*not-released-yet*). 
    Can we keep the workaround nonetheless? Any impact/downside? *initial multi-thread JI code might boot a little slower but later real-world use shall have no negative impact, workaround hopefully obsolete after 1.7.20*
  * ~~Is it in 9k-pre1?~~ *will be in pre2*
+* With false pool, threads get blocked doing the RMI (JNDI) lookup under high concurrency (`Java::JavaxNaming::InitialContext.new.lookup(config[:jndi].to_s)`). Is there a way to cache the connection factory?
 
 ## TODO
 
