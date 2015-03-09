@@ -5,7 +5,7 @@ Working branches:
 
 ## Questions
 
-* `activerecord-bogacs` depends on `atomic` (see https://github.com/kares/activerecord-bogacs/blob/master/activerecord-bogacs.gemspec#L21) which has been deprecated and merged into https://github.com/ruby-concurrency/concurrent-ruby. *no explicit atomic gem nor concurrent-ruby gem dependency since [0.3.0](https://github.com/kares/activerecord-bogacs/commit/b70e798edfab7a93269f42d0dc8d391a63ba1e02)*
+* ~~`activerecord-bogacs` depends on `atomic` (see https://github.com/kares/activerecord-bogacs/blob/master/activerecord-bogacs.gemspec#L21) which has been deprecated and merged into https://github.com/ruby-concurrency/concurrent-ruby. *no explicit atomic gem nor concurrent-ruby gem dependency since [0.3.0](https://github.com/kares/activerecord-bogacs/commit/b70e798edfab7a93269f42d0dc8d391a63ba1e02)*~~ See [8987c3e4c165d1d946441a7bc5ee1d7142bac840](https://github.com/killbill/killbill-plugin-framework-ruby/commit/8987c3e4c165d1d946441a7bc5ee1d7142bac840).
 * I've merged https://github.com/kares/killbill-java-parser/tree/jruby-enum-bug-work-around locally (not pushed yet) and re-generated the JRuby bridge classes to work-around the JRuby Enum bug (https://github.com/killbill/killbill-plugin-framework-ruby/pull/17).
  * Bug has been fixed in 1.7.20 (*not-released-yet*). 
    Can we keep the workaround nonetheless? Any impact/downside? *initial multi-thread JI code might boot a little slower but later real-world use shall have no negative impact, workaround hopefully obsolete after 1.7.20*
