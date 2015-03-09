@@ -19,7 +19,25 @@ Working branches:
 
 ## Known issues
 
-Tests are failing under JRuby-9k:
+### Could not generate DH keypair
+
+Using JRuby 1.7.19, when running the Litle tests:
+
+```
+     Failure/Error: Unable to find matching line from backtrace
+     Java::JavaLang::RuntimeException:
+       Could not generate DH keypair
+     # sun.security.ssl.Handshaker.checkThrown(Handshaker.java:1287)
+     # sun.security.ssl.SSLEngineImpl.checkTaskThrown(SSLEngineImpl.java:513)
+     # sun.security.ssl.SSLEngineImpl.readNetRecord(SSLEngineImpl.java:790)
+     # sun.security.ssl.SSLEngineImpl.unwrap(SSLEngineImpl.java:758)
+     # javax.net.ssl.SSLEngine.unwrap(SSLEngine.java:624)
+     # org.jruby.ext.openssl.SSLSocket.readAndUnwrap(SSLSocket.java:544)
+     # org.jruby.ext.openssl.SSLSocket.doHandshake(SSLSocket.java:424)
+     # org.jruby.ext.openssl.SSLSocket.connectCommon(SSLSocket.java:199)
+     # org.jruby.ext.openssl.SSLSocket.connect(SSLSocket.java:176)
+```
+### Tests are failing under JRuby-9k:
 
 ```
 Failures:
