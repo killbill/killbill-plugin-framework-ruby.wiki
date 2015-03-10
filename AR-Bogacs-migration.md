@@ -101,7 +101,9 @@ Java::JavaLang::RuntimeException: Could not generate DH keypair
 	from org.jruby.Main.main(Main.java:197)
 ```
 
-See https://github.com/jruby/jruby/issues/1774 and https://github.com/jruby/jruby/issues/1738.
+See https://github.com/jruby/jruby/issues/1774, https://github.com/jruby/jruby/issues/1738 and https://rhn.redhat.com/errata/RHSA-2014-1633.html.
+
+Upgrading to Java 1.8 seems to fix the issue.
 
 ### Tests are failing under JRuby-9k:
 
