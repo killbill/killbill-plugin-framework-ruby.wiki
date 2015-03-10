@@ -23,9 +23,10 @@ Working branches:
 
 ## Known issues
 
-### JRuby exception
+### Filed bugs
 
-See https://github.com/killbill/killbill-plugin-framework-ruby/issues/28.
+* https://github.com/killbill/killbill/issues/290
+* https://github.com/killbill/killbill-plugin-framework-ruby/issues/28
 
 ### Could not generate DH keypair
 
