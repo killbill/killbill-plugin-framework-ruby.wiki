@@ -47,6 +47,62 @@ Using JRuby 1.7.19, when running the Litle plugin (reproducible in tests):
      # org.jruby.ext.openssl.SSLSocket.connectCommon(SSLSocket.java:199)
      # org.jruby.ext.openssl.SSLSocket.connect(SSLSocket.java:176)
 ```
+
+How to reproduce it in `irb`:
+
+```
+jruby-1.7.19 :001 > require 'net/http'
+ => true
+jruby-1.7.19 :002 > http = Net::HTTP.new('www.testlitle.com', 443)
+ => #<Net::HTTP www.testlitle.com:443 open=false>
+jruby-1.7.19 :003 > http.use_ssl = true
+ => true
+jruby-1.7.19 :004 > http.verify_mode = OpenSSL::SSL::VERIFY_NONE
+ => 0
+jruby-1.7.19 :005 > http.set_debug_output(STDOUT)
+ => #<IO:fd 1>
+jruby-1.7.19 :006 > puts http.get('/sandbox/communicator/online').inspect
+opening connection to www.testlitle.com...
+opened
+Conn close because of connect error Could not generate DH keypair
+Java::JavaLang::RuntimeException: Could not generate DH keypair
+	from sun.security.ssl.Handshaker.checkThrown(Handshaker.java:1287)
+	from sun.security.ssl.SSLEngineImpl.checkTaskThrown(SSLEngineImpl.java:513)
+	from sun.security.ssl.SSLEngineImpl.readNetRecord(SSLEngineImpl.java:790)
+	from sun.security.ssl.SSLEngineImpl.unwrap(SSLEngineImpl.java:758)
+	from javax.net.ssl.SSLEngine.unwrap(SSLEngine.java:624)
+	from org.jruby.ext.openssl.SSLSocket.readAndUnwrap(SSLSocket.java:530)
+	from org.jruby.ext.openssl.SSLSocket.doHandshake(SSLSocket.java:404)
+	from org.jruby.ext.openssl.SSLSocket.connectCommon(SSLSocket.java:191)
+	from org.jruby.ext.openssl.SSLSocket.connect(SSLSocket.java:170)
+	from org.jruby.ext.openssl.SSLSocket$INVOKER$i$0$0$connect.call(SSLSocket$INVOKER$i$0$0$connect.gen)
+	from org.jruby.runtime.callsite.CachingCallSite.cacheAndCall(CachingCallSite.java:306)
+	from org.jruby.runtime.callsite.CachingCallSite.call(CachingCallSite.java:136)
+	from org.jruby.ast.CallNoArgNode.interpret(CallNoArgNode.java:60)
+	from org.jruby.ast.NewlineNode.interpret(NewlineNode.java:105)
+	from org.jruby.evaluator.ASTInterpreter.INTERPRET_BLOCK(ASTInterpreter.java:112)
+	from org.jruby.runtime.Interpreted19Block.evalBlockBody(Interpreted19Block.java:206)
+... 194 levels...
+	from org.jruby.ast.BlockNode.interpret(BlockNode.java:71)
+	from org.jruby.evaluator.ASTInterpreter.INTERPRET_METHOD(ASTInterpreter.java:74)
+	from org.jruby.internal.runtime.methods.InterpretedMethod.call(InterpretedMethod.java:182)
+	from org.jruby.internal.runtime.methods.DefaultMethod.call(DefaultMethod.java:198)
+	from org.jruby.runtime.callsite.CachingCallSite.cacheAndCall(CachingCallSite.java:326)
+	from org.jruby.runtime.callsite.CachingCallSite.call(CachingCallSite.java:170)
+	from home.pierre.$_dot_rvm.rubies.jruby_minus_1_dot_7_dot_10.bin.irb.__file__(/home/pierre/.rvm/rubies/jruby-1.7.19/bin/irb:13)
+	from home.pierre.$_dot_rvm.rubies.jruby_minus_1_dot_7_dot_10.bin.irb.load(/home/pierre/.rvm/rubies/jruby-1.7.19/bin/irb)
+	from org.jruby.Ruby.runScript(Ruby.java:811)
+	from org.jruby.Ruby.runScript(Ruby.java:804)
+	from org.jruby.Ruby.runNormally(Ruby.java:673)
+	from org.jruby.Ruby.runFromMain(Ruby.java:522)
+	from org.jruby.Main.doRunFromMain(Main.java:395)
+	from org.jruby.Main.internalRun(Main.java:290)
+	from org.jruby.Main.run(Main.java:217)
+	from org.jruby.Main.main(Main.java:197)
+```
+
+See https://github.com/jruby/jruby/issues/1774 and https://github.com/jruby/jruby/issues/1738.
+
 ### Tests are failing under JRuby-9k:
 
 ```
