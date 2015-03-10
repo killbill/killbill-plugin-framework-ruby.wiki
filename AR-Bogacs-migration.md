@@ -19,7 +19,8 @@ Working branches:
 
 * Bump major version to v4.0.0
 * ~~Set properties to default to Bogacs (see https://github.com/kares/killbill-plugin-framework-ruby/commit/c23f7958c12b2c4f9be71a24bc57482efe9205a1). Moving forward, the shouldn't have to specify pool configuration options. We should make sure to add a note in the release notes (https://github.com/killbill/killbill/wiki/Kill-Bill-version-migration-path).~~ See [a2979ce2e70798cbefa1d9902d7eaf16f4d7d029](https://github.com/killbill/killbill-plugin-framework-ruby/commit/a2979ce2e70798cbefa1d9902d7eaf16f4d7d029)
-* Upgrade JRuby (https://github.com/killbill/killbill-oss-parent/blob/master/pom.xml#L607) and re-release https://github.com/killbill/killbill-platform
+* Upgrade JRuby (https://github.com/killbill/killbill-oss-parent/blob/master/pom.xml#L607) and re-release https://github.com/killbill/killbill-platform (update Docker images and documentation)
+* Follow-up on Logback performance bug (https://github.com/killbill/killbill/issues/288)
 * Regenerate and release plugins:
  * BitPay
  * CyberSource
