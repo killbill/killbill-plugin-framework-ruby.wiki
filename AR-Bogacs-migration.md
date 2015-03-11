@@ -26,11 +26,11 @@ Working branches:
  * CyberSource
  * FirstData
  * Litle
- * Payment test
  * PayPal Express
  * PayU Latam
  * Stripe
  * KLogger
+ * All test plugins
 
 ## Known issues
 
