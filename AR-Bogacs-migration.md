@@ -30,6 +30,7 @@ Working branches:
  * PayPal Express
  * PayU Latam
  * Stripe
+ * KLogger
 
 ## Known issues
 
