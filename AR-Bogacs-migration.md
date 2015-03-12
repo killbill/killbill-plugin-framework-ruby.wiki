@@ -19,7 +19,7 @@ Working branches:
  * Caching it leads to worst performance?
 * Can we get rid of [BoundedLRUCache](https://github.com/killbill/killbill-plugin-framework-ruby/blob/kares-performance/lib/killbill/helpers/active_merchant/utils.rb#L51) and instead use [ArJdbc::Util::QuotedCache](https://github.com/jruby/activerecord-jdbc-adapter/blob/master/lib/arjdbc/util/quoted_cache.rb) directly? Is it bounded?
 * Should we upgrade to activerecord-jdbc-adapter 1.4 (more code in native)?
-* Add payment method is ~500ms, purchase is ~2,000ms (1,900ms without the payment transaction external key lookup). Why?
+* Add payment method is ~500ms, purchase is ~2,000ms (1,900ms without the payment transaction external key lookup). Why? ~> 700ms to build the transaction record!
 
 ## TODO
 
