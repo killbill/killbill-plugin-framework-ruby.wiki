@@ -1,5 +1,6 @@
 Working branches:
 
+* https://github.com/killbill/killbill-oss-parent/tree/kares-performance
 * https://github.com/killbill/killbill-platform/tree/kares-performance
 * https://github.com/killbill/killbill-plugin-framework-ruby/tree/kares-performance
 * https://github.com/killbill/killbill-litle-plugin/tree/kares-performance
