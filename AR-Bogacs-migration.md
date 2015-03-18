@@ -11,22 +11,14 @@ Working branches:
 ## Questions
 
 * ~~`activerecord-bogacs` depends on `atomic` (see https://github.com/kares/activerecord-bogacs/blob/master/activerecord-bogacs.gemspec#L21) which has been deprecated and merged into https://github.com/ruby-concurrency/concurrent-ruby. *no explicit atomic gem nor concurrent-ruby gem dependency since [0.3.0](https://github.com/kares/activerecord-bogacs/commit/b70e798edfab7a93269f42d0dc8d391a63ba1e02)*~~ See [8987c3e4c165d1d946441a7bc5ee1d7142bac840](https://github.com/killbill/killbill-plugin-framework-ruby/commit/8987c3e4c165d1d946441a7bc5ee1d7142bac840).
-* I've merged https://github.com/kares/killbill-java-parser/tree/jruby-enum-bug-work-around locally (not pushed yet) and re-generated the JRuby bridge classes to work-around the JRuby Enum bug (https://github.com/killbill/killbill-plugin-framework-ruby/pull/17).
- * Bug has been fixed in 1.7.20 (*not-released-yet*). 
-   Can we keep the workaround nonetheless? Any impact/downside? *initial multi-thread JI code might boot a little slower but later real-world use shall have no negative impact, workaround hopefully obsolete after 1.7.20*
- * ~~Is it in 9k-pre1?~~ *will be in pre2*
-* Threads get blocked doing the RMI (JNDI) lookup under high concurrency (`Java::JavaxNaming::InitialContext.new.lookup(config[:jndi].to_s)`).
- * Caching it leads to worst performance?
+* ~~Threads get blocked doing the RMI (JNDI) lookup under high concurrency (`Java::JavaxNaming::InitialContext.new.lookup(config[:jndi].to_s)`).~~ See [56751e958f3ac6c6afd6c037412dd706aec97794](https://github.com/killbill/killbill-plugin-framework-ruby/commit/56751e958f3ac6c6afd6c037412dd706aec97794).
 * Can we get rid of [BoundedLRUCache](https://github.com/killbill/killbill-plugin-framework-ruby/blob/kares-performance/lib/killbill/helpers/active_merchant/utils.rb#L51) and instead use [ArJdbc::Util::QuotedCache](https://github.com/jruby/activerecord-jdbc-adapter/blob/master/lib/arjdbc/util/quoted_cache.rb) directly? Is it bounded?
 
 ## TODO
 
 * Bump major version to v4.0.0
 * Document global vs per-tenant ActiveMerchant configuration
-* https://github.com/killbill/killbill-commons/pull/11
 * ~~Set properties to default to Bogacs (see https://github.com/kares/killbill-plugin-framework-ruby/commit/c23f7958c12b2c4f9be71a24bc57482efe9205a1). Moving forward, the shouldn't have to specify pool configuration options. We should make sure to add a note in the release notes (https://github.com/killbill/killbill/wiki/Kill-Bill-version-migration-path).~~ See [a2979ce2e70798cbefa1d9902d7eaf16f4d7d029](https://github.com/killbill/killbill-plugin-framework-ruby/commit/a2979ce2e70798cbefa1d9902d7eaf16f4d7d029)
-* Upgrade JRuby (https://github.com/killbill/killbill-oss-parent/blob/master/pom.xml#L607) and re-release https://github.com/killbill/killbill-platform (update Docker images and documentation)
-* Follow-up on Logback performance bug (see https://github.com/killbill/killbill/issues/288 and https://github.com/qos-ch/logback/pull/248)
 * Regenerate and release plugins:
  * BitPay
  * CyberSource
@@ -38,20 +30,26 @@ Working branches:
  * KLogger
  * All test plugins
 
-## Known issues
-
-### Filed bugs
+## Bugs
 
 * https://github.com/killbill/killbill/issues/290
 * https://github.com/killbill/killbill/issues/292
 * https://github.com/killbill/killbill/issues/293
-* https://github.com/killbill/killbill/issues/297
 * https://github.com/killbill/killbill-plugin-framework-ruby/issues/28
-* https://github.com/killbill/killbill-plugin-framework-ruby/issues/29
 * https://github.com/killbill/killbill-plugin-framework-ruby/issues/30
+* https://github.com/killbill/killbill-plugin-framework-ruby/issues/34
+
+## Performance improvements nice-to-have
+
+* https://github.com/killbill/killbill/issues/297
+* https://github.com/killbill/killbill/issues/298
+* https://github.com/killbill/killbill-plugin-framework-ruby/issues/29
 * https://github.com/killbill/killbill-plugin-framework-ruby/issues/31
 * https://github.com/killbill/killbill-plugin-framework-ruby/issues/32
 * https://github.com/killbill/killbill-plugin-framework-ruby/issues/33
+* https://github.com/qos-ch/logback/pull/248 (see https://github.com/killbill/killbill/issues/288)
+
+## Known issues
 
 ### Could not generate DH keypair
 
