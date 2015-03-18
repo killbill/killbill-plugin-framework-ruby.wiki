@@ -18,7 +18,6 @@ Working branches:
 * Threads get blocked doing the RMI (JNDI) lookup under high concurrency (`Java::JavaxNaming::InitialContext.new.lookup(config[:jndi].to_s)`).
  * Caching it leads to worst performance?
 * Can we get rid of [BoundedLRUCache](https://github.com/killbill/killbill-plugin-framework-ruby/blob/kares-performance/lib/killbill/helpers/active_merchant/utils.rb#L51) and instead use [ArJdbc::Util::QuotedCache](https://github.com/jruby/activerecord-jdbc-adapter/blob/master/lib/arjdbc/util/quoted_cache.rb) directly? Is it bounded?
-* Should we upgrade to activerecord-jdbc-adapter 1.4 (more code in native)?
 
 ## TODO
 
@@ -51,6 +50,7 @@ Working branches:
 * https://github.com/killbill/killbill-plugin-framework-ruby/issues/30
 * https://github.com/killbill/killbill-plugin-framework-ruby/issues/31
 * https://github.com/killbill/killbill-plugin-framework-ruby/issues/32
+* https://github.com/killbill/killbill-plugin-framework-ruby/issues/33
 
 ### Could not generate DH keypair
 
