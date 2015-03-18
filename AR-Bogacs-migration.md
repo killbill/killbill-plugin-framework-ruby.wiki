@@ -50,6 +50,7 @@ Working branches:
 * https://github.com/killbill/killbill-plugin-framework-ruby/issues/29
 * https://github.com/killbill/killbill-plugin-framework-ruby/issues/30
 * https://github.com/killbill/killbill-plugin-framework-ruby/issues/31
+* https://github.com/killbill/killbill-plugin-framework-ruby/issues/32
 
 ### Could not generate DH keypair
 
