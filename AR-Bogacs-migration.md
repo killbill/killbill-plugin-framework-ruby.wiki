@@ -32,18 +32,18 @@ Working branches:
 
 ## Bugs
 
-* ~~https://github.com/killbill/killbill/issues/290~~
-* ~~https://github.com/killbill/killbill/issues/292~~
-* ~~https://github.com/killbill/killbill/issues/293~~
+* https://github.com/killbill/killbill/issues/290
+* https://github.com/killbill/killbill/issues/292
+* https://github.com/killbill/killbill/issues/293
 * https://github.com/killbill/killbill-plugin-framework-ruby/issues/28
 * https://github.com/killbill/killbill-plugin-framework-ruby/issues/30
 * https://github.com/killbill/killbill-plugin-framework-ruby/issues/34
 
 ## Performance improvements nice-to-have
 
-* https://github.com/killbill/killbill/issues/297
-* https://github.com/killbill/killbill/issues/298
-* https://github.com/killbill/killbill/issues/299
+* ~~https://github.com/killbill/killbill/issues/297~~
+* ~~https://github.com/killbill/killbill/issues/298~~
+* ~~https://github.com/killbill/killbill/issues/299~~
 * https://github.com/killbill/killbill-plugin-framework-ruby/issues/29
 * https://github.com/killbill/killbill-plugin-framework-ruby/issues/31
 * https://github.com/killbill/killbill-plugin-framework-ruby/issues/32
