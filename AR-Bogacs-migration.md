@@ -39,7 +39,7 @@ Working branches:
 * https://github.com/killbill/killbill/issues/290
 * https://github.com/killbill/killbill/issues/292
 * https://github.com/killbill/killbill/issues/293
-* https://github.com/killbill/killbill/issues/305
+* https://github.com/killbill/killbill/issues/305 (https://github.com/jdbi/jdbi/pull/151)
 * https://github.com/killbill/killbill-plugin-framework-ruby/issues/28
 * https://github.com/killbill/killbill-plugin-framework-ruby/issues/30
 * https://github.com/killbill/killbill-plugin-framework-ruby/issues/34
