@@ -37,9 +37,9 @@ Working branches:
 
 ## Bugs
 
-* https://github.com/killbill/killbill/issues/290
-* https://github.com/killbill/killbill/issues/292
-* https://github.com/killbill/killbill/issues/293
+* ~~https://github.com/killbill/killbill/issues/290~~
+* ~~https://github.com/killbill/killbill/issues/292~~
+* ~~https://github.com/killbill/killbill/issues/293~~
 * https://github.com/killbill/killbill/issues/305 (https://github.com/jdbi/jdbi/pull/151)
 * https://github.com/killbill/killbill-plugin-framework-ruby/issues/28
 * https://github.com/killbill/killbill-plugin-framework-ruby/issues/30
@@ -52,8 +52,8 @@ Working branches:
 * ~~https://github.com/killbill/killbill/issues/299~~
 * ~~https://github.com/killbill/killbill/issues/300~~
 * https://github.com/killbill/killbill-plugin-framework-ruby/issues/29
-* https://github.com/killbill/killbill-plugin-framework-ruby/issues/31
-* https://github.com/killbill/killbill-plugin-framework-ruby/issues/32
+* ~~https://github.com/killbill/killbill-plugin-framework-ruby/issues/31~~
+* ~~https://github.com/killbill/killbill-plugin-framework-ruby/issues/32~~
 * https://github.com/killbill/killbill-plugin-framework-ruby/issues/33
 * https://github.com/qos-ch/logback/pull/248 (see https://github.com/killbill/killbill/issues/288)
 
