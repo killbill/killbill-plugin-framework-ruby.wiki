@@ -46,6 +46,7 @@ Working branches:
 * https://github.com/killbill/killbill-plugin-framework-ruby/issues/28
 * https://github.com/killbill/killbill-plugin-framework-ruby/issues/30
 * https://github.com/killbill/killbill-plugin-framework-ruby/issues/34
+* https://github.com/killbill/killbill-plugin-framework-ruby/pull/10
 
 ## Performance improvements nice-to-have
 
