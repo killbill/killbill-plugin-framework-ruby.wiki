@@ -43,11 +43,17 @@ Working branches:
 * ~~https://github.com/killbill/killbill/issues/305 (https://github.com/jdbi/jdbi/pull/151)~~
 ** ~~https://github.com/jdbi/jdbi/issues/152~~
 * https://github.com/killbill/killbill-plugin-framework-ruby/issues/7
+* https://github.com/killbill/killbill-plugin-framework-ruby/issues/11
+* https://github.com/killbill/killbill-plugin-framework-ruby/issues/20
+* https://github.com/killbill/killbill-plugin-framework-ruby/issues/25
 * https://github.com/killbill/killbill-plugin-framework-ruby/issues/28
 * https://github.com/killbill/killbill-plugin-framework-ruby/issues/30
 * https://github.com/killbill/killbill-plugin-framework-ruby/issues/34
 * https://github.com/killbill/killbill-plugin-framework-ruby/pull/10
+* https://github.com/killbill/killbill-plugin-framework-ruby/pull/12
+* https://github.com/killbill/killbill-commons/issues/8
 * https://github.com/killbill/killbill-commons/pull/11
+* https://github.com/killbill/killbill-litle-plugin/pull/3
 
 ## Performance improvements nice-to-have
 
@@ -55,6 +61,7 @@ Working branches:
 * ~~https://github.com/killbill/killbill/issues/298~~
 * ~~https://github.com/killbill/killbill/issues/299~~
 * ~~https://github.com/killbill/killbill/issues/300~~
+* https://github.com/killbill/killbill-plugin-framework-ruby/issues/8
 * https://github.com/killbill/killbill-plugin-framework-ruby/issues/29
 * ~~https://github.com/killbill/killbill-plugin-framework-ruby/issues/31~~
 * ~~https://github.com/killbill/killbill-plugin-framework-ruby/issues/32~~
