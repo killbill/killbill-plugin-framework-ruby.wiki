@@ -1,4 +1,4 @@
-Working branches:
+Working branches (**merged**):
 
 * https://github.com/killbill/killbill-oss-parent/tree/kares-performance
 * https://github.com/killbill/killbill-commons/tree/kares-performance
@@ -17,23 +17,23 @@ Working branches:
 
 ## TODO
 
-* Bump major version to v4.0.0
-* Document global vs per-tenant ActiveMerchant configuration
+* ~~Bump major version to v4.0.0~~
+* ~~Document global vs per-tenant ActiveMerchant configuration~~
 * ~~Set properties to default to Bogacs (see https://github.com/kares/killbill-plugin-framework-ruby/commit/c23f7958c12b2c4f9be71a24bc57482efe9205a1). Moving forward, the shouldn't have to specify pool configuration options. We should make sure to add a note in the release notes (https://github.com/killbill/killbill/wiki/Kill-Bill-version-migration-path).~~ See [a2979ce2e70798cbefa1d9902d7eaf16f4d7d029](https://github.com/killbill/killbill-plugin-framework-ruby/commit/a2979ce2e70798cbefa1d9902d7eaf16f4d7d029)
-* https://github.com/killbill/killbill-plugin-framework-ruby/issues/18
+* ~~https://github.com/killbill/killbill-plugin-framework-ruby/issues/18~~
 * Regenerate and release plugins:
- * Analytics (commons bug fix)
+ * ~~Analytics (commons bug fix)~~
    * See https://github.com/killbill/killbill-analytics-plugin/issues/34
  * BitPay
- * CyberSource
+ * ~~CyberSource~~
    * See https://github.com/killbill/killbill-cybersource-plugin/issues/3
  * FirstData
- * Litle
- * PayPal Express
- * PayU Latam
- * Stripe
- * KLogger
- * All test plugins
+ * ~~Litle~~
+ * ~~PayPal Express~~
+ * ~~PayU Latam~~
+ * ~~Stripe~~
+ * ~~KLogger~~
+ * ~~All test plugins~~
 
 ## Bugs
 
@@ -42,18 +42,18 @@ Working branches:
 * ~~https://github.com/killbill/killbill/issues/293~~
 * ~~https://github.com/killbill/killbill/issues/305 (https://github.com/jdbi/jdbi/pull/151)~~
 ** ~~https://github.com/jdbi/jdbi/issues/152~~
-* https://github.com/killbill/killbill-plugin-framework-ruby/issues/7
+* ~~https://github.com/killbill/killbill-plugin-framework-ruby/issues/7~~
 * https://github.com/killbill/killbill-plugin-framework-ruby/issues/11
-* https://github.com/killbill/killbill-plugin-framework-ruby/issues/20
+* ~~https://github.com/killbill/killbill-plugin-framework-ruby/issues/20~~
 * https://github.com/killbill/killbill-plugin-framework-ruby/issues/25
 * https://github.com/killbill/killbill-plugin-framework-ruby/issues/28
 * https://github.com/killbill/killbill-plugin-framework-ruby/issues/30
-* https://github.com/killbill/killbill-plugin-framework-ruby/issues/34
-* https://github.com/killbill/killbill-plugin-framework-ruby/pull/10
-* https://github.com/killbill/killbill-plugin-framework-ruby/pull/12
-* https://github.com/killbill/killbill-commons/issues/8
-* https://github.com/killbill/killbill-commons/pull/11
-* https://github.com/killbill/killbill-litle-plugin/pull/3
+* ~~https://github.com/killbill/killbill-plugin-framework-ruby/issues/34~~
+* ~~https://github.com/killbill/killbill-plugin-framework-ruby/pull/10~~
+* ~~https://github.com/killbill/killbill-plugin-framework-ruby/pull/12~~
+* ~~https://github.com/killbill/killbill-commons/issues/8~~
+* ~~https://github.com/killbill/killbill-commons/pull/11~~
+* ~~https://github.com/killbill/killbill-litle-plugin/pull/3~~
 
 ## Performance improvements nice-to-have
 
