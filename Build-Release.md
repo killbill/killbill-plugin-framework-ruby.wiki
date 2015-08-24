@@ -3,7 +3,7 @@
 Instructions to build/package/release killbill-plugin-framework-ruby
 
 ## Build
-`> rvm use jruby-1.7.3` # switch for correct jruby version  
+`> rvm use jruby-1.7.20` # switch for correct jruby version  
 `> bundle install` # install dependency gems for killbill-plugin-framework-ruby   
 `> jbundle install` # install java dependencies  
 
@@ -40,7 +40,7 @@ That step allows to iterate through both the ruby plugin and killbill-plugin-fra
 ## Debugging using irb
 
 When debugging one can use irb and in oder to see the java classes, the CLASSPATH needs to be exported before starting irb:
-`> rvm use jruby-1.7.3`
+`> rvm use jruby-1.7.20`
 `> export CLASSPATH=<killbill-api.jar>:<killbill-util:tests.jar>`
 `> irb`
 
