@@ -1,4 +1,4 @@
-Note: these require the `killbill` gem version 3.2.1 or higher.
+Note: these require the `killbill` gem version 8.3.1 or higher.
 
 ## Retrieve account information
 
@@ -88,7 +88,7 @@ Notes:
 
 ```
 kb_context        = @kb_apis.create_context(kb_tenant_id)
-kb_payment        = @kb_apis.payment_api.get_payment(kb_payment_id, true, [], kb_context)
+kb_payment        = @kb_apis.payment_api.get_payment(kb_payment_id, true, true, [], kb_context)
 kb_payment_method = @kb_apis.payment_api.get_payment_method_by_id(kb_payment.payment_method_id, false, true, [], kb_context)
 
 kb_transaction = kb_payment.transactions.last
